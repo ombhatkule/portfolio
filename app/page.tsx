@@ -1,4 +1,5 @@
 'use client'
+import {ContactForm} from './ContactForm'
 import {useEffect,useState} from 'react'
 import {Moon,Sun,Download,ArrowRight,Mail,Database,ChartColumn,Code2,BrainCircuit,Layers,Terminal,Table2,Sparkles,Menu,X,MapPin,ArrowUpRight} from 'lucide-react'
 import {projects,skills,github,email,linkedin} from './data'
@@ -33,7 +34,8 @@ return <main className={dark?'dark':''} id="home">
 <div className="cards">{projects.filter(p=>filter==='All'||p.tags.includes(filter)).map(p=><div key={p.slug} className={p.slug}>{p.slug==='commerceiq'?<img src="/dashboard.png" alt="CommerceIQ dashboard"/>:p.slug==='retail'?<a className="preview" href="/projects/retail/"><img loading="lazy" src="/segmentation.png" alt="Customer segmentation dashboard"/></a>:<a className="preview phones" href="/projects/healthcare/" aria-label="Explore healthcare app screens">{["symptoms","health-home","doctors"].map(id=><img key={id} loading="lazy" src={"/"+id+".png"} alt=""/>)}</a>}<div><h3>{p.name}</h3><p>{p.summary}</p><b>{p.tags.join(' · ')}</b><div className="actions"><a href={'/projects/'+p.slug+'/'}>Case study <ArrowRight/></a>{p.demo&&<a href={p.demo} target="_blank" rel="noopener noreferrer">Live demo <ArrowUpRight/></a>}<a href={github+'/'+p.repo}>GitHub <ArrowUpRight/></a></div></div></div>)}</div></section>
 <section id="education"><label>04 &nbsp; / &nbsp; EDUCATION</label><h2>Education & leadership</h2><aside><b>Expected 2027</b><h3>B.Tech in Computer Science and Engineering</h3><p>G H Raisoni College of Engineering, Amravati · CGPA 8.5/10</p><b>Team lead</b><h3>Personalized Healthcare</h3><p>I coordinated a five-member team building a Flutter app and developed the backend and prediction model.</p></aside></section>
 <section id="contact"><div><label>05 &nbsp; / &nbsp; CONTACT</label><h2>Let’s work together.</h2><p><MapPin/> Pune, India</p><a href={'mailto:'+email}>{email}</a><Social/><div className="actions">{resume}<a href="/Om-Bhatkule.pdf" target="_blank">Preview</a></div></div>
-<form onSubmit={e=>{e.preventDefault();const d=new FormData(e.currentTarget);location.href='mailto:'+email+'?subject='+encodeURIComponent('Portfolio inquiry from '+d.get('name'))+'&body='+encodeURIComponent(d.get('message')+'\n\n'+d.get('email'))}}><input required name="name" placeholder="Your name" aria-label="Your name"/><input required type="email" name="email" placeholder="Your email" aria-label="Your email"/><textarea required name="message" placeholder="Message" aria-label="Message"/><button className="primary">Open email draft <Mail/></button></form></section></main>}
+<ContactForm/></section></main>}
+
 
 
 
