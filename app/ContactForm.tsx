@@ -16,7 +16,7 @@ export function ContactForm(){
       const response=await fetch('https://formsubmit.co/ajax/'+email,{
         method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},
         body:JSON.stringify({...Object.fromEntries(data),_subject:'New portfolio inquiry'}),
-        signal:AbortSignal.timeout(45000)
+        signal:AbortSignal.timeout(150000)
       })
       const result=await response.json()
       if(!response.ok||String(result.success)!=='true'||/activat|confirm your email/i.test(result.message||''))throw new Error()
@@ -34,9 +34,11 @@ export function ContactForm(){
       <button className="primary">{status==='sending'?'Sending…':'Send message'} <Mail/></button>
     </fieldset>
     <div role="status">
+      {status==='sending'&&'Waiting for confirmation. Please keep this page open and submit only once.'}
       {status==='accepted'&&'Thanks! Your message was accepted for delivery.'}
-      {status==='error'&&<>Delivery could not be confirmed. Try again or <a href={'mailto:'+email}>email Om directly</a>.</>}
+      {status==='error'&&<>Your message may have arrived, but delivery is unconfirmed. Please avoid sending duplicates. For urgent inquiries, <a href={'mailto:'+email}>email Om directly</a>.</>}
     </div>
   </form>
 }
+
 
