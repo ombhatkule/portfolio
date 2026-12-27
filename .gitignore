@@ -6,3 +6,6 @@ next-env.d.ts
 /outputs/
 /.sites-runtime/
 /dist/
+.env*
+.dev.vars*
+*.tsbuildinfo
